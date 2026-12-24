@@ -1,0 +1,1 @@
+{"challenge_module":"Challenge","permitted_axioms":["propext","Classical.choice","Quot.sound"],"solution_module":"Solution","theorem_names":["MO519804.domination_matching","MO519804.prescribed_vertex"]}

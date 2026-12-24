@@ -1,0 +1,16 @@
+name: Palomar mechanical preflight
+run-name: palomar-66e0979f4370
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@da3848c7ad9afbcc0b500209447885d2578bd38a
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 'da3848c7ad9afbcc0b500209447885d2578bd38a'
+      request_id: '66e0979f4370'
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"authorization_relationship":"I am a responsible author or maintainer","comparator_config_path":"comparator.json"}'

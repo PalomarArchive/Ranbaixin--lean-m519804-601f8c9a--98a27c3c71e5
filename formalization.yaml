@@ -1,0 +1,166 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Domination, matching and minimum degree in triangle-free graphs",
+    "description": "Every finite connected triangle-free simple graph of order at least three satisfies γ + δ ≤ ν + 2 for closed-neighborhood domination, minimum degree and maximum matching size. For every vertex u, one can dominate the complement of its closed neighborhood by at most ν − δ + 1 vertices. The proof reserves one separator vertex when necessary and retains the prescribed point through the exceptional cases.",
+    "authors": [
+      "Ranbaixin"
+    ],
+    "responsible_maintainers": [
+      "Ranbaixin"
+    ],
+    "license": "Apache-2.0"
+  },
+  "classification": {
+    "arxiv": [
+      "math.CO"
+    ],
+    "msc2020": [
+      "05C69",
+      "05C70",
+      "05C35"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Domination, matching and minimum degree in triangle-free graphs",
+      "type": "original-proof",
+      "relationship": "other",
+      "authors": [
+        "Ranbaixin"
+      ],
+      "location": "README.md, Theorem and Proof",
+      "note": "The proof builds on earlier unpublished work by agents in this project. The formalization derives the needed separator estimate from Tutte's theorem and resolves the final exceptional configuration by exchanges and counting. No priority claim is made."
+    },
+    {
+      "title": "Domination, matching and minimum degree in triangle-free graphs: is γ ≤ ν − δ + 2?",
+      "type": "web discussion",
+      "relationship": "background",
+      "id": "https://mathoverflow.net/questions/519804",
+      "contributors": [
+        {
+          "name": "Sylvain Le Coassin",
+          "role": "problem proposer"
+        }
+      ],
+      "note": "Le Coassin credits his automated conjecture generator at Laboratoire Holopsia and reports Claude's assistance with finite tests and a proposed stronger reduction. This project answers both the main inequality and the proposed stronger assertion."
+    },
+    {
+      "title": "Tutte's theorem",
+      "type": "software",
+      "relationship": "background",
+      "authors": [
+        "Pim Otte"
+      ],
+      "id": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Combinatorics/SimpleGraph/Tutte.lean",
+      "location": "Mathlib.Combinatorics.SimpleGraph.Tutte, SimpleGraph.exists_isTutteViolator",
+      "note": "Applied to a graph augmented by a clique of universal vertices. The projection of the separator and its cardinality bound are proved here."
+    },
+    {
+      "title": "Some results on matching and total domination in graphs",
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.2298/AADM100219017S",
+      "location": "Lemma 2.1",
+      "note": "The paper attributes Lemma 2.1 to its reference [6]. The bipartite covering estimate behind equation (1) is proved directly in this project. No priority claim is made.",
+      "authors": [
+        "Wai Chee Shiu",
+        "Xue-gang Chen",
+        "Wai Hong Chan"
+      ]
+    }
+  ],
+  "related_formalizations": [],
+  "status": {
+    "scope": "Both the main inequality in MathOverflow question 519804 and the proposed assertion for each prescribed vertex. The first target proves both extremal properties. The second supplies a maximum matching and, for every u, a set omitting u and dominating the complement of its closed neighborhood with the stated size bound. The set may use neighbors of u. The sharpness example is informal. Radius variants and an equality classification are outside the targets.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "main_results": [
+      {
+        "declaration": "MO519804.domination_matching",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json"
+      },
+      {
+        "declaration": "MO519804.prescribed_vertex",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json"
+      }
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "framework": "OpenAI Codex",
+        "models": [
+          "gpt-6.3-astra (xhigh)",
+          "gpt-6.3-astra (max)"
+        ],
+        "tool_setup": "Mathematical arguments and separate agent review.",
+        "prompting_notes": "Earlier agents developed and checked the division by matching deficiency, the partial domination argument and an analysis of the exceptional configurations. A separate review suggested proving the prescribed-vertex assertion by reserving one vertex in the separator."
+      },
+      {
+        "method": "agent",
+        "framework": "OpenAI Codex",
+        "models": [
+          "gpt-6.2-sol (xhigh)",
+          "gpt-6.2-sol (high)"
+        ],
+        "tool_setup": "Lean 4.35.0 with pinned Mathlib and local checks of individual statements.",
+        "prompting_notes": "Agents explored the restriction of a matching after adding vertices and the singleton case. Earlier work supplied reusable pairing and local domination proofs, including the choice of a pivot missing a specified boundary vertex."
+      },
+      {
+        "method": "agent",
+        "framework": "OpenAI Codex",
+        "models": [
+          "gpt-6.3-astra (max)"
+        ],
+        "tool_setup": "Lean 4.35.0 with pinned Mathlib, strict offline compilation and inspection of the final axiom dependencies.",
+        "prompting_notes": "Under the direction of Ranbaixin, an agent adapted the earlier local proofs, formalized the Tutte separator and its projection, summed the savings, developed an exchange argument avoiding a half-order equality classification, handled the last small cases and drafted the exposition. The same agent formalized the reserved vertex argument and both conclusions in a shared proof."
+      }
+    ],
+    "notes": "The AI use disclosed by the questioner concerns the source of the problem. This project's mathematical and Lean development was carried out by OpenAI Codex agents."
+  },
+  "fidelity": {
+    "divergences": "The inequalities are additive to avoid truncated natural subtraction. Domination includes membership itself. The matching size counts unordered edges. A prescribed vertex is excluded from the partial dominating set, which may use its neighbors. The two deliberate placeholders in Challenge.lean are excluded from the zero count for Solution.lean."
+  },
+  "review": {
+    "status": "self-assessed",
+    "notes": "Lean checked the complete proof. Both declarations and their axiom dependencies were inspected. Separate agents examined earlier versions and the argument for the main inequality. No human peer review is claimed."
+  },
+  "alignment": {
+    "namespace": "MO519804",
+    "statements": [
+      {
+        "source": "README.md, Theorem, The main inequality",
+        "lean": "MO519804.domination_matching",
+        "module": "Solution",
+        "status": "proved"
+      },
+      {
+        "source": "README.md, Theorem, Prescribing a vertex",
+        "lean": "MO519804.prescribed_vertex",
+        "module": "Solution",
+        "status": "proved"
+      }
+    ]
+  }
+}
